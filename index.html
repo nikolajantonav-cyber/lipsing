@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b26">
+<meta name="description" content="Зимний адвент-календарь с видео с 20 по 31 декабря.">
+<title>Зимний адвент · 20—31 декабря</title>
+<style>
+:root{color-scheme:dark;--night:#071b26;--pine:#0b302f;--ice:#e6f7ff;--gold:#ffdf91;--muted:#a9c5d0;--glass:#0b2836c9}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--night)}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ice);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 20%,#174b54 0,#0a2936 38%,#071923 82%);}
+body:before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;pointer-events:none;background:radial-gradient(ellipse at 30% 18%,#52d4c826,transparent 30%),radial-gradient(ellipse at 75% 4%,#b4e8ff20,transparent 28%);filter:blur(20px);animation:aurora 14s ease-in-out infinite alternate}
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.page{position:relative;z-index:1;width:min(100%,1000px);margin:auto;padding:26px 20px 34px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#c5e1e9;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:9px;font-weight:750}.brand-star{color:var(--gold);font-size:20px;animation:twinkle 2.4s ease-in-out infinite}
+.season{border:1px solid #ffffff24;background:#ffffff0b;border-radius:999px;padding:8px 13px;letter-spacing:.08em;white-space:nowrap}
+header{text-align:center;padding:34px 0 12px}.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#b9e8e4;font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:.98;font-size:clamp(43px,8vw,78px);letter-spacing:-.045em;margin:12px 0 13px;color:#f4fbff;text-shadow:0 6px 36px #a5eaff35}
+.intro{margin:0 auto;max-width:510px;color:#c5dbe2;font-size:15px;line-height:1.55}.date-line{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.date-line:before,.date-line:after{content:"";width:28px;height:1px;background:#ffdf9170}
+.tree-area{position:relative;width:min(100%,980px);height:clamp(650px,78vw,900px);margin:0 auto 4px;display:grid;place-items:center;isolation:isolate}
+.tree-art{position:absolute;top:0;left:50%;width:170%;height:100%;transform:translateX(-50%);z-index:-1;overflow:visible;filter:drop-shadow(0 24px 24px #020e1570)}
+.tree-glow{position:absolute;inset:15% 11% 1%;z-index:-2;border-radius:50%;background:#20bd9140;filter:blur(70px);animation:glow 5s ease-in-out infinite alternate}
+.star{position:absolute;top:1%;left:50%;transform:translateX(-50%);font-size:clamp(36px,6vw,52px);line-height:1;color:#ffe7a7;text-shadow:0 0 14px #ffe7a7,0 0 34px #ffdb7380;animation:twinkle 2.6s ease-in-out infinite}
+.windows{width:min(88%,680px);height:65%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center;gap:clamp(7px,1.8vw,15px);padding-top:8px}
+.window{position:relative;width:clamp(48px,10vw,86px);height:clamp(54px,10.5vw,90px);border:4px solid #a87b42;border-radius:12px 12px 9px 9px;background:linear-gradient(90deg,transparent 48%,#f1d49a 49%,#f1d49a 51%,transparent 52%),linear-gradient(0deg,transparent 48%,#f1d49a 49%,#f1d49a 51%,transparent 52%),linear-gradient(145deg,#c7e9f2 0%,#85c4d2 52%,#458b9b 100%);box-shadow:inset 0 0 0 2px #fff8,0 8px 18px #02131975;color:#143a46;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;transition:transform .24s,box-shadow .24s,filter .24s;overflow:hidden;isolation:isolate}
+.window:before{content:"";position:absolute;inset:3px;border:1px solid #fff9;border-radius:6px 6px 4px 4px;box-shadow:inset 0 0 13px #dff9ff70;z-index:-1}
+.window:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;right:5px;top:50%;background:#ffe5a0;box-shadow:0 0 7px #fff3}
+.window .daynum,.window .month{z-index:1;text-shadow:0 1px 5px #f4fbffb0}
+.window .daynum{font-family:Georgia,serif;font-size:clamp(24px,4vw,36px);line-height:1;font-weight:700;text-shadow:0 1px #fff8}
+.window .month{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#365b66}
+.window.ready{background:linear-gradient(90deg,transparent 48%,#a9783f 49%,#a9783f 51%,transparent 52%),linear-gradient(0deg,transparent 48%,#a9783f 49%,#a9783f 51%,transparent 52%),linear-gradient(145deg,#fff7d9 0%,#ffd980 54%,#e9ad52 100%);color:#593b1b;border-color:#ba8747;box-shadow:inset 0 0 0 2px #fff9,0 0 0 1px #ffdf9166,0 9px 22px #02131980;animation:windowGlow 3.2s ease-in-out infinite}
+.window.ready:before{border-color:#fff7d6;box-shadow:inset 0 0 15px #fff8d5}.window.ready:after{background:#fff1ae;box-shadow:0 0 8px #fff1ae}.window.ready:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 0 24px #ffe59a75,0 14px 24px #02131988}
+.window.locked{cursor:not-allowed;filter:saturate(.65);opacity:.83}.window.locked:hover{transform:none}.window.locked .daynum{color:#315461}.lock{position:absolute;right:9px;bottom:7px;font-size:11px;opacity:.72}
+.window:nth-child(1){grid-column:3;grid-row:1}.window:nth-child(2){grid-column:4;grid-row:1}
+.window:nth-child(3){grid-column:2;grid-row:2}.window:nth-child(4){grid-column:3;grid-row:2}.window:nth-child(5){grid-column:4;grid-row:2}.window:nth-child(6){grid-column:5;grid-row:2}
+.window:nth-child(7){grid-column:1;grid-row:3}.window:nth-child(8){grid-column:2;grid-row:3}.window:nth-child(9){grid-column:3;grid-row:3}.window:nth-child(10){grid-column:4;grid-row:3}.window:nth-child(11){grid-column:5;grid-row:3}.window:nth-child(12){grid-column:6;grid-row:3}
+.trunk{position:absolute;z-index:-1;bottom:0;left:50%;transform:translateX(-50%);width:72px;height:62px;border-radius:7px 7px 2px 2px;background:linear-gradient(90deg,#573b2f,#9a6847 45%,#63412f);box-shadow:inset 8px 0 #ffffff0c,0 8px 20px #0005}
+.snow-friends{position:absolute;left:12%;right:12%;bottom:1%;display:flex;justify-content:space-between;align-items:end;pointer-events:none;font-size:clamp(34px,6vw,52px);filter:drop-shadow(0 6px 6px #03172280)}
+.snow-friends span{display:block;animation:snowmanBob 3s ease-in-out infinite}.snow-friends span:last-child{animation-delay:1.3s}
+.ground{height:45px;margin-top:-17px;border-radius:50%;background:radial-gradient(ellipse,#c5edf23d 0%,#8bc2cd15 45%,transparent 73%);filter:blur(3px)}
+.garland{fill:none;stroke:#ffe08a;stroke-opacity:.8;stroke-width:5;stroke-dasharray:1 15;stroke-linecap:round;filter:drop-shadow(0 0 5px #ffe08a);animation:bulbs 2.4s ease-in-out infinite alternate}
+.lights circle:nth-child(odd){animation:bulbs 1.8s ease-in-out infinite alternate}.lights circle:nth-child(even){animation:bulbs 2.2s ease-in-out infinite alternate-reverse}
+.legend{text-align:center;color:#a9c5d0;font-size:12px;margin:0 auto 22px;display:flex;justify-content:center;align-items:center;gap:9px}.legend b{color:var(--gold);font-weight:600}.legend i{font-style:normal;color:#e4f7ff}
+.footer{text-align:center;color:#829fab;font-size:11px;line-height:1.6;padding:8px 0 2px}
+.modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:18px;background:#020c12d9;backdrop-filter:blur(12px)}.modal.open{display:flex;animation:fadeIn .2s ease-out}
+.dialog{width:min(760px,100%);padding:clamp(16px,3vw,26px);border:1px solid #d5f3ff44;border-radius:22px;background:linear-gradient(145deg,#123441,#081a25);box-shadow:0 25px 90px #0009;animation:popIn .25s ease-out}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.dialog h2{margin:0;color:#f5fbff;font:500 clamp(23px,5vw,34px) Georgia,serif}.close{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff30;color:#eaf8ff;background:#ffffff12;font-size:25px;line-height:1;cursor:pointer}.video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:13px;background:#020a10;margin-top:18px}.snowflake{position:absolute;color:#d9f6ff;pointer-events:none;text-shadow:0 0 12px #fff;animation:flakeOut 1.2s ease-out forwards}
+@keyframes aurora{to{transform:translate3d(3%,8px,0) scale(1.06);opacity:.7}}@keyframes glow{to{opacity:.55;transform:scale(1.06)}}@keyframes twinkle{50%{opacity:.7;transform:translateX(-50%) scale(.91)}}@keyframes windowGlow{50%{box-shadow:inset 0 2px 0 #fff9,0 0 16px #ffe59a57,0 9px 22px #02131980}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes popIn{from{transform:translateY(12px) scale(.98);opacity:.7}to{transform:none;opacity:1}}@keyframes flakeOut{to{transform:translate(var(--dx),var(--dy)) rotate(170deg) scale(.15);opacity:0}}@keyframes snowmanBob{50%{transform:translateY(-7px) rotate(3deg)}}@keyframes bulbs{to{opacity:.48;filter:drop-shadow(0 0 2px #ffe89b)}}
+@media(max-width:540px){.page{padding:18px 12px 24px}.topline{font-size:10px}.season{padding:7px 9px}.brand{gap:5px}.tree-area{height:clamp(500px,145vw,650px);margin-top:5px}.windows{width:91%;height:65%;gap:7px;padding-top:5px}.window{width:clamp(40px,11.5vw,68px);height:clamp(46px,12.5vw,74px);border-width:3px;border-radius:9px}.window:before{inset:3px}.window:after{width:5px;height:5px;right:4px}.window .daynum{font-size:clamp(20px,6.6vw,29px)}.window .month{font-size:7px}.lock{right:5px;bottom:4px;font-size:8px}.trunk{width:55px;height:49px}.snow-friends{left:4%;right:4%;font-size:38px}.ground{margin-top:-14px}.intro{font-size:14px}.legend{font-size:11px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<main class="page">
+  <section class="tree-area" aria-label="Ёлка с окошками с 20 по 31 декабря">
+    <div class="tree-glow"></div><div class="star" aria-hidden="true">✦</div>
+    <svg class="tree-art" viewBox="0 0 600 700" preserveAspectRatio="none" role="img" aria-label="Большая симметричная зелёная ёлка">
+      <defs>
+        <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a7864"/><stop offset=".48" stop-color="#105344"/><stop offset="1" stop-color="#082e30"/></linearGradient>
+        <linearGradient id="snowcap" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3fcff"/><stop offset="1" stop-color="#b9e1eb"/></linearGradient>
+      </defs>
+      <path d="M300 28 236 168h39L188 288h44L124 432h121l-58 126h226l-58-126h121L368 288h44L325 168h39z" fill="url(#pine)" stroke="#b8eee2" stroke-opacity=".2" stroke-width="3"/>
+      <path d="M300 28 270 88l30-8 30 8zM236 168l-32 58 47-8 49-18 49 18 47 8-32-58-58 23zM188 288l-40 67 59-9 93-23 93 23 59 9-40-67-58 25-54 15-54-15zM124 432l-36 62 77-11 135-32 135 32 77 11-36-62-64 25-112 31-112-31z" fill="url(#snowcap)" opacity=".82"/>
+      <path class="garland" d="M249 215 Q300 249 351 215 M197 340 Q300 398 403 340 M139 472 Q300 536 461 472"/>
+      <path d="M267 558h66v78h-66z" fill="#80553b"/>
+      <path d="M194 276c34 12 70 11 106-2M300 274c36 13 72 14 106 2M147 414c48 15 98 13 153-5M300 409c55 18 105 20 153 5" fill="none" stroke="#73c7a7" stroke-opacity=".28" stroke-width="8" stroke-linecap="round"/>
+      <g class="lights" fill="#f7d27b" filter="drop-shadow(0 0 8px #ffe89b)"><circle cx="300" cy="145" r="5"/><circle cx="196" cy="260" r="4"/><circle cx="404" cy="260" r="4"/><circle cx="145" cy="396" r="5"/><circle cx="455" cy="396" r="5"/><circle cx="210" cy="520" r="4"/><circle cx="390" cy="520" r="4"/></g>
+      <g fill="#d5f1f3" opacity=".8"><circle cx="253" cy="174" r="3"/><circle cx="347" cy="174" r="3"/><circle cx="164" cy="320" r="3"/><circle cx="436" cy="320" r="3"/><circle cx="117" cy="462" r="3"/><circle cx="483" cy="462" r="3"/><circle cx="235" cy="540" r="3"/><circle cx="365" cy="540" r="3"/></g>
+    </svg>
+    <div class="windows" id="windows"></div><div class="trunk" aria-hidden="true"></div>
+    <div class="snow-friends" aria-hidden="true"><span>⛄</span><span>⛄</span></div>
+  </section>
+  <div class="ground" aria-hidden="true"></div>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="videoTitle"><section class="dialog"><div class="dialog-head"><h2 id="videoTitle"></h2><button class="close" id="close" aria-label="Закрыть">×</button></div><div id="videoContent"></div></section></div>
+<script>
+// Когда видео будут готовы, добавь сюда номер дня и ID ролика YouTube.
+// Например: 20: 'AbCdEf12345', 21: 'ZyXwVu98765'
+const VIDEO_IDS = {
+  // 20: 'ВСТАВЬ_ID_ВИДЕО',
+};
+// Локальные видеофайлы календаря. День 20 открывает приложенный ролик.
+const VIDEO_FILES = {
+  20: '20-december.mov',
+};
+
+const windows=document.querySelector('#windows');
+const modal=document.querySelector('#modal');
+const content=document.querySelector('#videoContent');
+const validId=id=>typeof id==='string'&&/^[\w-]{11}$/.test(id);
+function sparkle(x,y){for(let i=0;i<9;i++){const s=document.createElement('span');s.className='snowflake';s.textContent=i%2?'✦':'✧';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',(Math.random()*110-55)+'px');s.style.setProperty('--dy',(Math.random()*-100-20)+'px');document.body.append(s);setTimeout(()=>s.remove(),1300)}}
+function openDay(day,button){const id=VIDEO_IDS[day],file=VIDEO_FILES[day];if(!file&&!validId(id))return;content.replaceChildren();if(file){const player=document.createElement('video');player.className='video';player.controls=true;player.autoplay=true;player.playsInline=true;player.preload='metadata';player.src=file;content.append(player)}else{const frame=document.createElement('iframe');frame.className='video';frame.title='Видео за '+day+' декабря';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1';content.append(frame)}modal.classList.add('open');sparkle(button.getBoundingClientRect().left+button.offsetWidth/2,button.getBoundingClientRect().top+button.offsetHeight/2)}
+for(let day=20;day<=31;day++){
+  const ready=Boolean(VIDEO_FILES[day])||validId(VIDEO_IDS[day]);
+  const button=document.createElement('button');
+  button.type='button';button.className='window '+(ready?'ready':'locked');button.disabled=!ready;
+  button.setAttribute('aria-label',ready?'Открыть видео за '+day+' декабря':'Окошко '+day+' декабря пока закрыто: видео ещё не добавлено');
+  button.title=ready?'Открыть видео за '+day+' декабря':'Пока закрыто — видео появится позже';
+  button.innerHTML='<span class="daynum">'+day+'</span>'+(ready?'':'<span class="lock" aria-hidden="true">🔒</span>');
+  if(ready)button.addEventListener('click',()=>openDay(day,button));
+  windows.append(button);
+}
+function closeModal(){modal.classList.remove('open');content.replaceChildren()}
+document.querySelector('#close').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// Нежный снег на фоне; скорость и количество подстраиваются под экран.
+const canvas=document.querySelector('#snow'),ctx=canvas.getContext('2d');let flakes=[],w=0,h=0,raf;
+function resizeSnow(){const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(280,Math.max(100,Math.round(w/4.5)));flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.8+.6,v:Math.random()*.9+.45,drift:(Math.random()-.5)*.55,phase:Math.random()*6.28,alpha:Math.random()*.65+.25}))}
+function drawSnow(){ctx.clearRect(0,0,w,h);for(const f of flakes){f.y+=f.v;f.x+=f.drift+Math.sin(f.phase+=.01)*.18;if(f.y>h+4){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle='rgba(231,248,255,'+f.alpha+')';ctx.fill()}raf=requestAnimationFrame(drawSnow)}
+resizeSnow();drawSnow();addEventListener('resize',()=>{cancelAnimationFrame(raf);resizeSnow();drawSnow()});
+</script>
+</body>
+</html>
